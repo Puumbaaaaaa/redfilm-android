@@ -1,0 +1,8 @@
+{
+  "appId": "com.redfilm.archive",
+  "appName": "RedFilm",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true
+  }
+}
