@@ -28,14 +28,7 @@ jobs:
           npm install
           npx cap add android
           # Add CAMERA permission for Polaroid/instax scanner
-          python3 -c "
-          p='android/app/src/main/AndroidManifest.xml'
-          s=open(p).read()
-          perm='<uses-permission android:name="android.permission.CAMERA" />\n    '
-          if 'android.permission.CAMERA' not in s:
-              s=s.replace('<application', perm+'<application', 1)
-              open(p,'w').write(s)
-          "
+          python3 scripts/patch-manifest.py
           npx cap sync android
 
       - name: Build Debug APK
